@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"id": "cj4-playerlimbs",
+	"version": "${version}",
+	"name": "PlayerLimbs",
+	"description": "Library for creation of limbs!",
+	"authors": [
+		"CJDev"
+	],
+	"license": "LGPLv3",
+	"icon": "assets/playerlimbs/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"eu.cj4.playerlimbs.impl.PlayerLimbs"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
