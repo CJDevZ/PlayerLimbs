@@ -79,7 +79,7 @@ public class LimbModelProvider implements DataProvider {
         var layer = new CompositeModel.Unbaked(LimbGenerator.eachExteriorFace(sx, sy, sz).map(q -> {
             var tintIndex = LimbGenerator.getTintIndex(q.dir(), q.x(), q.y(), q.z(), sx, sy, sz);
             return ItemModelUtils.conditional(new CustomModelDataProperty(tintIndex),
-                    ItemModelUtils.tintedModel(id.withSuffix("/" + index.incrementAndGet()),
+                    ItemModelUtils.tintedModel(id.withSuffix("/" + index.getAndIncrement()),
                             new CustomModelDataSource(tintIndex + surface, 0)), emptyModelUnbaked);
         }).toList(), Optional.of(new Transformation(new Vector3f(-layerInflation / 16.0f), null, new Vector3f((sx + layerInflation * 2) / sx, (sy + layerInflation * 2) / sy, (sz + layerInflation * 2) / sz), null)));
         return new LimbModel(path, base, layer, new Vector3i(sx, sy, sz));
